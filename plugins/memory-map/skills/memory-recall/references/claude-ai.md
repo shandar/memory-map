@@ -1,4 +1,4 @@
-# Memory Recall — claude.ai Storage Guide
+# Memory Recall: Claude Apps Storage Guide
 
 Storage mechanism: `memory_user_edits` tool
 

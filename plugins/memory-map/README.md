@@ -2,28 +2,13 @@
 
 A complete memory loop for Claude. Snapshot, recall, and prune project context across sessions, so you never re-explain your project at the start of a conversation.
 
-## Install
-
-```
-/plugin install memory-map --marketplace shandar/memory-map
-```
-
-On older Claude Code versions:
-
-```
-/plugin marketplace add shandar/memory-map
-/plugin install memory-map@memory-map-marketplace
-```
-
-If you previously copied the skills into `~/.claude/skills/`, remove `memory-map`, `memory-recall`, `memory-prune`, and any `memory-*.backup-*` folders there first, so the skills do not load twice.
-
 ## How it works
 
 Two tiers:
 
 | Tier | Where | Answers |
 |------|-------|---------|
-| Global index | `~/.claude/memory.md` (Claude Code) or the claude.ai memory tool | What am I working on across everything? |
+| Global index | `~/.memory-map/memory.md` (Claude Code) or the memory tool in the Claude apps | What am I working on across everything? |
 | Per project | `STATUS.md` in the project root | Where exactly did I leave off in this one? |
 
 Three skills:
@@ -43,12 +28,12 @@ Three skills:
 
 You can also just talk: "save this", "catch me up on [project]", "what do you remember".
 
+## First run
+
+The first time it saves, memory-map creates `~/.memory-map/memory.md`. If you used an earlier version, it asks whether you have an older memory file to bring over, copies it unchanged, and leaves the original where it is.
+
 ## What it touches
 
-Markdown only: no hooks, scripts, MCP servers, or network calls. In Claude Code it reads and writes `~/.claude/memory.md` (with a timestamped backup before each change), and `STATUS.md` plus `.gitignore` in the project root. If the project has a `CLAUDE.md`, it may offer to add a two-line pointer to your memory file at the top, and only does so after you say yes. It asks for the project root if the current folder is not a project, and never writes those files into your home folder. It never stores passwords, API keys, or payment details, only where such things live.
-
-## More
-
-Source, changelog, and issues: https://github.com/shandar/memory-map
+Markdown instructions only. In Claude Code it reads and writes files in `~/.memory-map/` (the memory file, plus a timestamped backup in `~/.memory-map/backups/` before each change), and `STATUS.md` plus `.gitignore` in the project root. It asks for the project root if the current folder is not a project, and never writes those two files into your home folder. It never stores anything that unlocks an account, a service, or a payment: only where such things live.
 
 MIT licensed. Built by Shandar Junaid, Affordance Design Studio.

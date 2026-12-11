@@ -1,47 +1,46 @@
-# Memory Prune — Claude Code Storage Guide
+# Memory Prune: Claude Code Storage Guide
 
-Storage mechanism: `~/.claude/memory.md`
+Storage: `~/.memory-map/memory.md`. Backups go in `~/.memory-map/backups/`.
+
+Use your own file tools (read, write, edit) for every step below.
 
 ---
 
 ## Reading memory
 
-```bash
-cat ~/.claude/memory.md
-```
+Read `~/.memory-map/memory.md`. If it does not exist, there is nothing to prune: say so
+and stop.
 
 ---
 
 ## Backup before pruning
 
-**Always create a timestamped backup first:**
+**Always create a timestamped backup first:** copy the current file to
+`~/.memory-map/backups/memory-YYYYMMDD-HHMMSS.md`, using the current date and time.
 
-```bash
-cp ~/.claude/memory.md ~/.claude/memory.md.backup-$(date +%Y%m%d-%H%M%S)
-```
-
-This protects the user from any accidental data loss. Backups can be removed manually
-later if not needed.
+This protects the user from accidental data loss. Backups can be removed later if
+not needed.
 
 ---
 
 ## Applying approved changes
 
-Since we're working with a single markdown file, the safest approach is to **rewrite
-the entire file** with the cleaned version rather than trying to edit in place.
+Pruning changes many entries at once, so write the cleaned file in one go rather
+than editing section by section.
 
-### Step 1 — Build the cleaned content in memory
+### Step 1: Build the cleaned content
 
 Construct the new file content with:
-- All entries the user approved to keep
+- All entries the user approved to keep, word for word
 - Consolidated entries replacing the originals
 - Renumbered headings (`## 1.`, `## 2.`, etc.) starting from 1
 - Updated `Last updated:` date
 
-### Step 2 — Write the new file
+### Step 2: Write the new file
 
-```bash
-cat > ~/.claude/memory.md << 'EOF'
+Write the cleaned content to `~/.memory-map/memory.md`, keeping the format:
+
+```markdown
 # Claude Memory Map
 Last updated: [date]
 
@@ -50,30 +49,18 @@ Last updated: [date]
 
 ## 2. [LABEL]
 [content]
-
-[... cleaned entries ...]
-EOF
 ```
 
-### Step 3 — Verify
+### Step 3: Verify
 
-```bash
-cat ~/.claude/memory.md | head -20
-wc -l ~/.claude/memory.md
-```
-
-Show the user the new line count and entry count to confirm the prune worked.
+Read the file again. Compare the line count and entry count with the backup.
 
 ---
 
 ## Restoring from backup
 
-If anything went wrong, the user can restore:
-
-```bash
-ls -la ~/.claude/memory.md.backup-*  # find the latest backup
-cp ~/.claude/memory.md.backup-YYYYMMDD-HHMMSS ~/.claude/memory.md
-```
+If anything went wrong, copy the most recent file from `~/.memory-map/backups/` back
+to `~/.memory-map/memory.md`.
 
 ---
 
