@@ -30,7 +30,7 @@ What should have happened instead.
 - [ ] Other: ___
 
 OS: macOS / Linux / Windows
-Plugin version: v0.2.4
+Plugin version: v0.2.5
 
 ## Memory file contents (if relevant)
 
