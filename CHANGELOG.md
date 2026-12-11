@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.6] — 2026-12-11
+
+### Plugin directory review: no web addresses in the plugin folder
+
+**Changed**
+- The plugin manifest no longer carries a project address. Nothing inside `plugins/memory-map` contains a web address now. The project address stays in the marketplace file and this repository's README
+
+No behaviour change.
+
 ## [0.2.5] — 2026-12-11
 
 ### Plugin directory review: plugin manifest
