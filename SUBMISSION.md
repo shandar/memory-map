@@ -2,7 +2,7 @@
 
 Pre-written answers for the Claude plugin directory submission form. Copy each block into the matching field.
 
-**Plugin folder:** `plugins/memory-map/` (the repo root holds the marketplace). It contains only markdown, JSON, and the icon.
+**Plugin folder:** `plugins/memory-map/` (the repo root holds the marketplace). It contains only markdown, JSON, the icon, and the LICENSE.
 
 **Icon:** `plugins/memory-map/.claude-plugin/icon.png` (1024 px, rendered from `docs/brand/icon-source.svg`). The directory takes the listing icon from the first submission only, and later changes do not update it, so confirm you are happy with it before you submit.
 
@@ -47,7 +47,7 @@ Three skills, one loop:
 
 Commands: /memory-map:save, /memory-map:status, /memory-map:recall, /memory-map:prune.
 
-Markdown only. No hooks, no scripts, no network calls, no API keys.
+Markdown instructions only, with no network access.
 ```
 
 ### Category
@@ -95,7 +95,7 @@ Context survives long absences. Come back to a project after three weeks, run /m
 ### Security and permissions
 ```
 Memory Map is markdown only: three skills and four user-invoked commands, with no scripts, servers, or network access. In Claude Code it reads and writes only:
-- Files in ~/.memory-map/: the global index (memory.md) and a timestamped backup in ~/.memory-map/backups/ before every change
+- Files in ~/.memory-map/: the global index (memory.md) and a dated backup in ~/.memory-map/backups/ before every change
 - STATUS.md and .gitignore in the project root. It asks for the project root if the current folder is not a project, and never writes STATUS.md or .gitignore into the home folder itself
 - On first run only, and only if the user names it: an older memory file to copy from, which is read and left unchanged
 It never writes to Claude Code's own configuration folder. In the Claude apps it uses the built-in memory tool and produces STATUS.md as an artifact for you to save.

@@ -5,7 +5,7 @@
 ### Plugin directory review fixes
 
 **Changed**
-- **The global memory file moved from `~/.claude/memory.md` to `~/.memory-map/memory.md`**, outside Claude Code's own configuration folder. Backups now go in `~/.memory-map/backups/`. On the first save, memory-map asks whether you have an older memory file and copies it over unchanged; the original is left in place. To move it yourself: `mkdir -p ~/.memory-map && cp ~/.claude/memory.md ~/.memory-map/memory.md`
+- **The global memory file moved from `~/.claude/memory.md` to `~/.memory-map/memory.md`**, outside Claude Code's own configuration folder. Backups now go in `~/.memory-map/backups/` as `memory-YYYYMMDD-N.md` and are never overwritten. When the memory file is missing, any of the three skills asks whether you used memory-map before 0.2.2 and copies your older file over unchanged; the original is left in place. To move it yourself: `mkdir -p ~/.memory-map && cp ~/.claude/memory.md ~/.memory-map/memory.md`
 - Skill instructions describe each file step in plain words (read, back up, edit one section) instead of shell commands; Claude uses its own file tools
 - Skills refer to "the Claude apps" instead of a web address, and the example STATUS.md is a neutral sample project
 - `install.sh` sets up `~/.memory-map/memory.md` and copies an existing `~/.claude/memory.md` into it
@@ -14,7 +14,8 @@
 - The optional pointer that could be added to a project's agent instructions file, and the matching cross-check in memory-recall
 - Install steps, links, and email addresses from the plugin's own README and `plugin.json` description; they stay in this top-level README
 
-Skill behaviour is otherwise unchanged.
+- The project-root check looks for `.git`, `README.md`, or `STATUS.md`
+- `install.sh` keeps replaced skill folders in `~/.memory-map/skill-backups/` instead of next to the new skills, so old and new versions never load side by side
 
 ## [0.2.1] — 2026-11-14
 

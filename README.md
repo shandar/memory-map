@@ -74,7 +74,7 @@ That gives you the three skills plus four commands:
 
 ### Upgrading from 0.2.1 or earlier
 
-Since 0.2.2 the global memory file lives at `~/.memory-map/memory.md`, outside Claude Code's own configuration folder. Earlier versions used `~/.claude/memory.md`. Either let memory-map bring it over (on the first save it asks whether you have an older memory file; give it `~/.claude/memory.md`), or copy it yourself:
+Since 0.2.2 the global memory file lives at `~/.memory-map/memory.md`, outside Claude Code's own configuration folder. Earlier versions used `~/.claude/memory.md`. Either let memory-map bring it over (when it finds no memory file it asks whether you used it before 0.2.2; give it `~/.claude/memory.md`), or copy it yourself:
 
 ```bash
 mkdir -p ~/.memory-map && cp ~/.claude/memory.md ~/.memory-map/memory.md
@@ -268,7 +268,7 @@ Each skill is self-contained and can be used independently. The plugin bundles t
 
 - [x] **v0.1** — memory-map, memory-recall, memory-prune
 - [x] **v0.2** — two-tier memory (global index + per-project `STATUS.md`), READ mode, Claude Code plugin and commands
-- [ ] **v0.3** — local mirror at `~/.memory-map/` (unlimited size) and a generated cross-project `PROJECTS_INDEX.md`
+- [ ] **v0.3** — per-project history files in `~/.memory-map/` (unlimited size) and a generated cross-project `PROJECTS_INDEX.md`
 - [ ] **Later** — memory export/import for teams, memory diffing across sessions ("what changed since last week?")
 
 Track progress in [issues](https://github.com/shandar/memory-map/issues) and [discussions](https://github.com/shandar/memory-map/discussions).
