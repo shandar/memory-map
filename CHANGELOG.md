@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.4] — 2026-12-11
+
+### Plugin directory review: file names
+
+**Changed**
+- Plugin text no longer writes file names with the `.md` extension, which a web-address check reads as a domain (`.md` is a country domain). Each skill defines its files once ("the memory file", "the STATUS file", the reference files) and uses those names after that
+- Example file paths in the sample STATUS file are described in words
+
+The files on disk keep their names: existing `STATUS.md` and `~/.memory-map/memory.md` files work unchanged. No behaviour change.
+
 ## [0.2.3] — 2026-12-11
 
 ### Plugin directory review: link wording

@@ -1,12 +1,14 @@
 # Memory Recall: Claude Code Storage Guide
 
-Storage: `~/.memory-map/memory.md`
+**Files.** The *memory file* is the markdown file named `memory` in the `~/.memory-map` folder.
+
+Storage: the memory file
 
 ---
 
 ## Reading memory
 
-Read `~/.memory-map/memory.md` with your file tools.
+Read the memory file with your file tools.
 
 If the file does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
 If they give a path, run memory-map's first-run step to bring it over, then continue.
@@ -49,5 +51,5 @@ Parse each `## N. CATEGORY LABEL` heading and its body. Sort by priority:
 
 ## After reading
 
-Return to SKILL.md Step 3 and present the recall in the appropriate format
+Return to Step 3 of the main skill file and present the recall in the appropriate format
 based on the trigger (proactive / on-demand / specific).

@@ -1,6 +1,8 @@
 # Memory Prune: Claude Code Storage Guide
 
-Storage: `~/.memory-map/memory.md`. Backups go in `~/.memory-map/backups/`.
+**Files.** The *memory file* is the markdown file named `memory` in the `~/.memory-map` folder. Backups are markdown files in `~/.memory-map/backups`.
+
+Storage: the memory file. Backups go in `~/.memory-map/backups/`.
 
 Use your own file tools (read, write, edit) for every step below.
 
@@ -8,7 +10,7 @@ Use your own file tools (read, write, edit) for every step below.
 
 ## Reading memory
 
-Read `~/.memory-map/memory.md`. If it does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+Read the memory file. If it does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
 If they give a path, run memory-map's first-run step to bring it over, then continue.
 Otherwise there is nothing to prune: say so and stop.
 
@@ -17,7 +19,7 @@ Otherwise there is nothing to prune: say so and stop.
 ## Backup before pruning
 
 **Always create a backup first:** copy the current file to
-`~/.memory-map/backups/memory-YYYYMMDD-N.md`: today's date, and N the lowest number
+`~/.memory-map/backups/memory-YYYYMMDD-N`: today's date, and N the lowest number
 not already used for today (1, 2, 3...). Never overwrite an existing backup. Read the
 backup and confirm it matches the original line for line.
 
@@ -41,7 +43,7 @@ Construct the new file content with:
 
 ### Step 2: Write the new file
 
-Write the cleaned content to `~/.memory-map/memory.md`, keeping the format:
+Write the cleaned content to the memory file, keeping the format:
 
 ```markdown
 # Claude Memory Map
@@ -63,13 +65,13 @@ Read the file again. Compare the line count and entry count with the backup.
 ## Restoring from backup
 
 If anything went wrong, copy the most recent file from `~/.memory-map/backups/` back
-to `~/.memory-map/memory.md`.
+to the memory file.
 
 ---
 
 ## After pruning
 
-Return to SKILL.md Step 6 and show the user:
+Return to Step 6 of the main skill file and show the user:
 - Lines before/after
 - Entries before/after
 - Backup file path (in case they want to restore later)
