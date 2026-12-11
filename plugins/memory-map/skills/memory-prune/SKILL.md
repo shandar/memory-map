@@ -13,11 +13,13 @@ description: >
 
 # Memory Prune
 
+**Files.** The *memory file* is the markdown file named `memory` in the `~/.memory-map` folder. Backups are markdown files in `~/.memory-map/backups`.
+
 Identify and remove stale, outdated, or redundant memory entries to keep the store clean
 and decision-useful over time.
 
 Works in the **Claude apps** (uses `memory_user_edits`) and **Claude Code** (writes
-`~/.memory-map/memory.md`). Detected automatically.
+the memory file). Detected automatically.
 
 ---
 
@@ -25,8 +27,8 @@ Works in the **Claude apps** (uses `memory_user_edits`) and **Claude Code** (wri
 
 | Signal | Environment | Load |
 |--------|-------------|------|
-| `memory_user_edits` tool is available | Claude apps | `references/claude-ai.md` |
-| Not available / running in terminal | Claude Code | `references/claude-code.md` |
+| `memory_user_edits` tool is available | Claude apps | the `claude-ai` reference file |
+| Not available / running in terminal | Claude Code | the `claude-code` reference file |
 
 ---
 
@@ -119,7 +121,7 @@ Consolidated: 2 → 1
 - **Never remove operating preference entries** (PWP, design system, communication style)
   unless the user explicitly says so — these are foundational.
 - **Always preserve a backup** before pruning Claude Code memory: copy the file to
-  `~/.memory-map/backups/memory-YYYYMMDD-N.md` (see `references/claude-code.md`).
+  `~/.memory-map/backups/memory-YYYYMMDD-N` (see the `claude-code` reference file).
 - **One action at a time** for Claude app memory — line numbers shift after every operation.
 
 ---
@@ -128,7 +130,7 @@ Consolidated: 2 → 1
 
 Run this skill without being asked when:
 - Claude app memory hits 28+ entries (out of 30 max)
-- Claude Code `~/.memory-map/memory.md` exceeds 180 lines
+- Claude Code the memory file exceeds 180 lines
 - An entry references a past date that's clearly behind us (e.g. "event May 8" is now July)
 - The user opens a session and the memory store has obvious bloat
 

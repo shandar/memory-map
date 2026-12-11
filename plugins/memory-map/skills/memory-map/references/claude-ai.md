@@ -1,5 +1,7 @@
 # Memory Map: Claude Apps Storage Guide
 
+**Files.** The *STATUS file* is the markdown file named `STATUS` in a project's root folder (STATUS plus the markdown extension, the name existing STATUS files already use).
+
 Storage mechanism: `memory_user_edits` tool (persistent across all conversations)
 
 ---
@@ -61,4 +63,4 @@ Next: TIU detailed agenda, institutional brief.
 
 ## After writing
 
-Return to SKILL.md Step 4 (update STATUS.md), then Step 5 (present the memory map summary to the user).
+Return to Step 4 of the main skill file (update the STATUS file), then Step 5 (present the memory map summary to the user).

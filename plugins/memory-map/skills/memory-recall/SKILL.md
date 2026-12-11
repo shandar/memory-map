@@ -5,8 +5,8 @@ description: >
   user asks what Claude remembers about their work. Use this skill when the user says things like
   "what do you remember", "what's the context", "what's the current state", "show me the memory
   map", or "what do you know about my projects"; and "where did I/we leave off" or "catch me up"
-  only when no project is named and the current folder has no STATUS.md. To restore one project
-  from its STATUS.md ("catch me up on [project]", "[project] status"), use memory-map. Also trigger
+  only when no project is named and the current folder has no STATUS file. To restore one project
+  from its STATUS file ("catch me up on [project]", "[project] status"), use memory-map. Also trigger
   proactively at the start of any new conversation if a memory store exists — surface the current
   state and pending items without being asked, so the user does not have to re-orient Claude.
   Pairs with memory-map (which writes memory) and memory-prune (which cleans it). Together they
@@ -15,24 +15,26 @@ description: >
 
 # Memory Recall
 
+**Files.** The *memory file* is the markdown file named `memory` in the `~/.memory-map` folder. The *STATUS file* is the markdown file named `STATUS` in a project's root folder (STATUS plus the markdown extension, the name existing STATUS files already use).
+
 Load and intelligently summarise stored memory so a session can pick up exactly where the
 last one ended.
 
 Works in the **Claude apps** (reads via `memory_user_edits` view) and **Claude Code**
-(reads `~/.memory-map/memory.md`). Detected automatically.
+(reads the memory file). Detected automatically.
 
 ---
 
 ## Scope
 
 **Check first (Claude Code).** Before anything else, check whether the current folder has a
-`STATUS.md`. If it does and the request was an open "where did I/we leave off", "catch me up", or "what was I
+STATUS file. If it does and the request was an open "where did I/we leave off", "catch me up", or "what was I
 doing", switch to the memory-map skill in READ mode and stop here.
 
-- No project named and no `STATUS.md` in the cwd → this skill: the cross-project briefing.
-- A project is named, or the cwd has a `STATUS.md` → memory-map READ mode restores that project.
+- No project named and no STATUS file in the cwd → this skill: the cross-project briefing.
+- A project is named, or the cwd has a STATUS file → memory-map READ mode restores that project.
 - When this skill runs anyway (for example "what do you remember") in a Claude Code folder that
-  has a `STATUS.md`, mention it in the briefing so the user can ask for the full project restore.
+  has a STATUS file, mention it in the briefing so the user can ask for the full project restore.
 
 ---
 
@@ -40,8 +42,8 @@ doing", switch to the memory-map skill in READ mode and stop here.
 
 | Signal | Environment | Load |
 |--------|-------------|------|
-| `memory_user_edits` tool is available | Claude apps | `references/claude-ai.md` |
-| Not available / running in terminal | Claude Code | `references/claude-code.md` |
+| `memory_user_edits` tool is available | Claude apps | the `claude-ai` reference file |
+| Not available / running in terminal | Claude Code | the `claude-code` reference file |
 
 Read the relevant reference file before proceeding.
 

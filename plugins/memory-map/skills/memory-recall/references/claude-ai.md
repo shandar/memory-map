@@ -48,5 +48,5 @@ Do not pretend to remember anything. Do not extrapolate.
 
 ## After reading
 
-Return to SKILL.md Step 3 and present the recall in the appropriate format
+Return to Step 3 of the main skill file and present the recall in the appropriate format
 based on the trigger (proactive / on-demand / specific).

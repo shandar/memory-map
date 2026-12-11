@@ -52,4 +52,4 @@ memory_user_edits(command="view")
 
 ## After pruning
 
-Return to SKILL.md Step 6 and present the result to the user.
+Return to Step 6 of the main skill file and present the result to the user.
