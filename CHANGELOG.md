@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.5] — 2026-12-11
+
+### Plugin directory review: plugin manifest
+
+**Changed**
+- The `plugin.json` description names the four slash commands in words. The `/memory-map:save` form reads as a link to an address check, because `memory-map:` looks like a link scheme
+- The author entry keeps the name only. The repository is still the `homepage` field
+
+No behaviour change. The commands keep their names.
+
 ## [0.2.4] — 2026-12-11
 
 ### Plugin directory review: file names
