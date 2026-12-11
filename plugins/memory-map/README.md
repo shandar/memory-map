@@ -30,10 +30,10 @@ You can also just talk: "save this", "catch me up on [project]", "what do you re
 
 ## First run
 
-The first time it saves, memory-map creates `~/.memory-map/memory.md`. If you used an earlier version, it asks whether you have an older memory file to bring over, copies it unchanged, and leaves the original where it is.
+When there is no `~/.memory-map/memory.md` yet, memory-map asks whether you used it before version 0.2.2 and, if so, where your older memory file is. It copies that file unchanged and leaves the original where it is. Otherwise it starts a new one.
 
 ## What it touches
 
-Markdown instructions only. In Claude Code it reads and writes files in `~/.memory-map/` (the memory file, plus a timestamped backup in `~/.memory-map/backups/` before each change), and `STATUS.md` plus `.gitignore` in the project root. It asks for the project root if the current folder is not a project, and never writes those two files into your home folder. It never stores anything that unlocks an account, a service, or a payment: only where such things live.
+Markdown instructions only. In Claude Code it reads and writes files in `~/.memory-map/` (the memory file, plus a dated backup in `~/.memory-map/backups/` before each change), and `STATUS.md` plus `.gitignore` in the project root. It asks for the project root if the current folder is not a project, and never writes those two files into your home folder. It never stores anything that unlocks an account, a service, or a payment: only where such things live.
 
 MIT licensed. Built by Shandar Junaid, Affordance Design Studio.

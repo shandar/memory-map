@@ -11,11 +11,14 @@ Use your own file tools (read, write, edit) for every step below.
 
 If `~/.memory-map/memory.md` does not exist:
 
-1. Ask the user once: "Do you have a memory file from an earlier version of memory-map
-   that you want to bring over? If so, tell me where it is."
-2. If they give a path, read that file and write its content unchanged to
-   `~/.memory-map/memory.md`. Leave the original file where it is.
+1. Ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+2. If they give a path, read that file and check it looks like a memory-map file (a
+   `# Claude Memory Map` header or `## N.` sections). If it does, write its content
+   unchanged to `~/.memory-map/memory.md`, then read both files and confirm they match
+   line for line. Leave the original file where it is.
 3. Otherwise, create `~/.memory-map/memory.md` with the header from "File format" below.
+
+Skip the backup step below right after a first run: there is nothing to back up yet.
 
 ---
 
@@ -54,7 +57,9 @@ Rules:
 
 1. **Read first, always.**
 2. **Back up before any change.** Copy the current file to
-   `~/.memory-map/backups/memory-YYYYMMDD-HHMMSS.md`, using the current date and time.
+   `~/.memory-map/backups/memory-YYYYMMDD-N.md`: today's date, and N the lowest number
+   not already used for today (1, 2, 3...). Never overwrite an existing backup. Read
+   the backup and confirm it matches the original line for line.
 3. **Edit only the sections that change.** Replace a single `## N. LABEL` section in
    place, so entries you are not changing are never retyped.
 4. **New entry:** add it at the end as the next `## N. LABEL` section.

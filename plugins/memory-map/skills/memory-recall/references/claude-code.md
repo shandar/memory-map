@@ -8,12 +8,11 @@ Storage: `~/.memory-map/memory.md`
 
 Read `~/.memory-map/memory.md` with your file tools.
 
-If the file does not exist, memory is empty. Respond:
+If the file does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+If they give a path, run memory-map's first-run step to bring it over, then continue.
+Otherwise memory is empty. Respond:
 
 > No stored memory yet. I will start tracking once we build something worth remembering. Say "save this" or use memory-map at the close of a productive session.
-
-If the user mentions a memory file from an earlier version of memory-map, offer to bring
-it over with memory-map (see its first-run step).
 
 ---
 

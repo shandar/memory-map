@@ -119,7 +119,7 @@ Consolidated: 2 → 1
 - **Never remove operating preference entries** (PWP, design system, communication style)
   unless the user explicitly says so — these are foundational.
 - **Always preserve a backup** before pruning Claude Code memory: copy the file to
-  `~/.memory-map/backups/memory-YYYYMMDD-HHMMSS.md` (see `references/claude-code.md`).
+  `~/.memory-map/backups/memory-YYYYMMDD-N.md` (see `references/claude-code.md`).
 - **One action at a time** for Claude app memory — line numbers shift after every operation.
 
 ---

@@ -31,7 +31,7 @@ Look for entries beginning with these labels (in priority order):
 
 **Tier 3 (surface only if directly relevant):**
 - Personal operating preferences (PWP, communication style)
-- Design system tokens
+- Design system details
 - Historical context, completed work
 
 ---

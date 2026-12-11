@@ -25,8 +25,8 @@ Works in the **Claude apps** (reads via `memory_user_edits` view) and **Claude C
 
 ## Scope
 
-**Check first (Claude Code).** Before anything else, run `test -f STATUS.md` in the cwd. If it
-exists and the request was an open "where did I/we leave off", "catch me up", or "what was I
+**Check first (Claude Code).** Before anything else, check whether the current folder has a
+`STATUS.md`. If it does and the request was an open "where did I/we leave off", "catch me up", or "what was I
 doing", switch to the memory-map skill in READ mode and stop here.
 
 - No project named and no `STATUS.md` in the cwd → this skill: the cross-project briefing.
@@ -66,7 +66,7 @@ Memory entries fall into priority tiers:
 - Recent event details, dates, links
 
 **Tier 3 — Surface only if directly relevant to the immediate query:**
-- Historical context, completed work, design tokens
+- Historical context, completed work, design system details
 - Personal/operating preferences (PWP, communication style)
 
 ### Step 3 — Present the recall

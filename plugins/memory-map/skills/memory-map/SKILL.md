@@ -210,12 +210,14 @@ note.
 
 ### Step 2 — Load both tiers
 
-**Claude Code:** resolve the project folder in this order, stopping at the first hit:
+**Claude Code:** if `~/.memory-map/memory.md` does not exist, run the first-run step in
+`references/claude-code.md` before anything else. Then resolve the project folder in
+this order, stopping at the first hit:
 1. The cwd, if it has a `STATUS.md` and is the project asked about (or none was named)
 2. The `Root:` path in that project's entry in `~/.memory-map/memory.md`
 3. Ask the user for the path
 
-Never scan the filesystem to find it (no `find ~`). Then read
+Never scan the filesystem to find it. Then read
 `<project>/STATUS.md` + relevant global memory entries. If the folder has no
 STATUS.md, say so and offer a summary from global memory, labelled as such.
 **Claude apps:** read global memory; if STATUS.md is uploaded or pasted, use it;
@@ -242,7 +244,7 @@ Open threads:
 - [blockers, undecided questions]
 
 Key locations:
-- [files, URLs, branch, env]
+- [files, URLs, branch]
 ```
 
 Skimmable. The user is restoring context, not reading a report.
@@ -279,7 +281,7 @@ One paragraph. What this project is, what state it is in right now.
 - Branch: <name>
 - Key files: <paths>
 - Live URLs: <staging, production>
-- Sensitive config: <where it lives, never its values>
+- Private details: <where they are kept, never the values>
 ```
 
 **Rules:**
@@ -357,7 +359,7 @@ done; offline sync is half built. Aim: beta to 20 testers by end of month.
 ## Key locations
 - Repo: ~/projects/recipe-app (branch: feature/offline-sync)
 - Key files: src/sync/favourites.ts, src/screens/Favourites.tsx
-- Sensitive config: in the project's local environment file, never copied here
+- Private details: kept outside this file, never copied here
 ```
 
 ---

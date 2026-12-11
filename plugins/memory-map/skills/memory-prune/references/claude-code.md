@@ -8,15 +8,18 @@ Use your own file tools (read, write, edit) for every step below.
 
 ## Reading memory
 
-Read `~/.memory-map/memory.md`. If it does not exist, there is nothing to prune: say so
-and stop.
+Read `~/.memory-map/memory.md`. If it does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+If they give a path, run memory-map's first-run step to bring it over, then continue.
+Otherwise there is nothing to prune: say so and stop.
 
 ---
 
 ## Backup before pruning
 
-**Always create a timestamped backup first:** copy the current file to
-`~/.memory-map/backups/memory-YYYYMMDD-HHMMSS.md`, using the current date and time.
+**Always create a backup first:** copy the current file to
+`~/.memory-map/backups/memory-YYYYMMDD-N.md`: today's date, and N the lowest number
+not already used for today (1, 2, 3...). Never overwrite an existing backup. Read the
+backup and confirm it matches the original line for line.
 
 This protects the user from accidental data loss. Backups can be removed later if
 not needed.
