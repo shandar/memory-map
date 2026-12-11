@@ -9,6 +9,7 @@ set -euo pipefail
 
 CLAUDE_DIR="${HOME}/.claude"
 SKILLS_DIR="${CLAUDE_DIR}/skills"
+MEMORY_DIR="${HOME}/.memory-map"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DIR="${SCRIPT_DIR}/plugins/memory-map/skills"
 STAMP="$(date +%Y%m%d-%H%M%S)"
@@ -16,7 +17,7 @@ SKILLS=(memory-map memory-recall memory-prune)
 
 echo "──────────────────────────────────────────"
 echo "  memory-map installer"
-echo "  v0.2.1 · MIT · Affordance Design Studio"
+echo "  v0.2.2 · MIT · Affordance Design Studio"
 echo "──────────────────────────────────────────"
 echo ""
 
@@ -36,23 +37,31 @@ echo ""
 echo "→ Installing skills from ${SRC_DIR}"
 for skill in "${SKILLS[@]}"; do
   if [ -e "${SKILLS_DIR}/${skill}" ]; then
-    mv "${SKILLS_DIR}/${skill}" "${SKILLS_DIR}/${skill}.backup-${STAMP}"
-    echo "  ⚠  ${skill} already existed, backed up to ${skill}.backup-${STAMP}"
+    # Keep the old copy outside the skills folder so it never loads next to the new one
+    mkdir -p "${MEMORY_DIR}/skill-backups"
+    mv "${SKILLS_DIR}/${skill}" "${MEMORY_DIR}/skill-backups/${skill}-${STAMP}"
+    echo "  ⚠  ${skill} already existed, moved to ${MEMORY_DIR}/skill-backups/${skill}-${STAMP}"
   fi
   cp -R "${SRC_DIR}/${skill}" "${SKILLS_DIR}/${skill}"
   echo "  ✓ Installed ${skill}"
 done
 
-# Initialise memory.md if it does not exist
-if [ ! -f "${CLAUDE_DIR}/memory.md" ]; then
-  cat > "${CLAUDE_DIR}/memory.md" << 'EOF'
+# Set up the memory file. Since 0.2.2 it lives in ~/.memory-map, outside ~/.claude.
+mkdir -p "${MEMORY_DIR}/backups"
+if [ -f "${MEMORY_DIR}/memory.md" ]; then
+  echo "  ✓ Memory file already in place: ${MEMORY_DIR}/memory.md"
+elif [ -f "${CLAUDE_DIR}/memory.md" ]; then
+  cp "${CLAUDE_DIR}/memory.md" "${MEMORY_DIR}/memory.md"
+  echo "  ✓ Copied ${CLAUDE_DIR}/memory.md to ${MEMORY_DIR}/memory.md (original left in place)"
+else
+  cat > "${MEMORY_DIR}/memory.md" << 'EOF'
 # Claude Memory Map
 Last updated: never
 
 (No entries yet. Use the memory-map skill at the close of any productive session
 to start tracking project context across conversations.)
 EOF
-  echo "  ✓ Initialised ${CLAUDE_DIR}/memory.md"
+  echo "  ✓ Initialised ${MEMORY_DIR}/memory.md"
 fi
 
 echo ""
@@ -65,9 +74,10 @@ echo "  1. Restart Claude Code to load the new skills"
 echo "  2. Try: 'what do you remember about my projects?'"
 echo "  3. At session close: 'save this conversation'"
 echo ""
-echo "Backup folders (*.backup-*) still contain a SKILL.md. Delete them once you"
-echo "are happy with the install, or the old skills load alongside the new ones."
+echo "Replaced skill folders, if any, are in ${MEMORY_DIR}/skill-backups/."
+echo "Older installers left memory-*.backup-* folders in ${SKILLS_DIR}; delete"
+echo "those so the old skills do not load alongside the new ones."
 echo ""
-echo "Memory store: ${CLAUDE_DIR}/memory.md"
+echo "Memory store: ${MEMORY_DIR}/memory.md"
 echo "Skills: ${SKILLS_DIR}/{memory-map,memory-recall,memory-prune}"
 echo ""

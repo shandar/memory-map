@@ -1,4 +1,4 @@
-# Memory Prune — claude.ai Storage Guide
+# Memory Prune: Claude Apps Storage Guide
 
 Storage mechanism: `memory_user_edits`
 

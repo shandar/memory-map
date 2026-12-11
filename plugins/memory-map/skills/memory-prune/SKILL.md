@@ -4,7 +4,7 @@ description: >
   Clean stale, outdated, or redundant entries from Claude's stored memory. Use this skill when
   the user says things like "clean up memory", "prune memory", "memory is getting cluttered",
   "remove old entries", "consolidate memory", or "trim the memory map". Also trigger proactively
-  when memory approaches its limits — 30 entries on claude.ai, 200 lines on Claude Code — or
+  when memory approaches its limits — 30 entries in the Claude apps, 200 lines on Claude Code — or
   when entries reference past events that have completed (an event date that has passed, a
   deliverable marked "upcoming" that is now shipped). Always propose changes for user
   confirmation before applying — never delete memory autonomously. Pairs with memory-map and
@@ -16,8 +16,8 @@ description: >
 Identify and remove stale, outdated, or redundant memory entries to keep the store clean
 and decision-useful over time.
 
-Works in **claude.ai** (uses `memory_user_edits`) and **Claude Code** (writes
-`~/.claude/memory.md`). Detected automatically.
+Works in the **Claude apps** (uses `memory_user_edits`) and **Claude Code** (writes
+`~/.memory-map/memory.md`). Detected automatically.
 
 ---
 
@@ -25,7 +25,7 @@ Works in **claude.ai** (uses `memory_user_edits`) and **Claude Code** (writes
 
 | Signal | Environment | Load |
 |--------|-------------|------|
-| `memory_user_edits` tool is available | claude.ai | `references/claude-ai.md` |
+| `memory_user_edits` tool is available | Claude apps | `references/claude-ai.md` |
 | Not available / running in terminal | Claude Code | `references/claude-code.md` |
 
 ---
@@ -118,19 +118,17 @@ Consolidated: 2 → 1
   ask the user to update via memory-map first.
 - **Never remove operating preference entries** (PWP, design system, communication style)
   unless the user explicitly says so — these are foundational.
-- **Always preserve a backup** before pruning Claude Code memory:
-  ```bash
-  cp ~/.claude/memory.md ~/.claude/memory.md.backup-$(date +%Y%m%d-%H%M%S)
-  ```
-- **One action at a time** for claude.ai memory — line numbers shift after every operation.
+- **Always preserve a backup** before pruning Claude Code memory: copy the file to
+  `~/.memory-map/backups/memory-YYYYMMDD-N.md` (see `references/claude-code.md`).
+- **One action at a time** for Claude app memory — line numbers shift after every operation.
 
 ---
 
 ## When to trigger proactively
 
 Run this skill without being asked when:
-- claude.ai memory hits 28+ entries (out of 30 max)
-- Claude Code `~/.claude/memory.md` exceeds 180 lines
+- Claude app memory hits 28+ entries (out of 30 max)
+- Claude Code `~/.memory-map/memory.md` exceeds 180 lines
 - An entry references a past date that's clearly behind us (e.g. "event May 8" is now July)
 - The user opens a session and the memory store has obvious bloat
 

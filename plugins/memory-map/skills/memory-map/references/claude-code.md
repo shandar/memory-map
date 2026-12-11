@@ -1,18 +1,31 @@
-# Memory Map — Claude Code Storage Guide
+# Memory Map: Claude Code Storage Guide
 
-Storage mechanism: `~/.claude/memory.md` — a structured markdown file persisted
-across all Claude Code sessions. If the file does not exist, create it.
+Storage: `~/.memory-map/memory.md`, a structured markdown file that persists across
+all Claude Code sessions. Backups go in `~/.memory-map/backups/`.
+
+Use your own file tools (read, write, edit) for every step below.
+
+---
+
+## First run
+
+If `~/.memory-map/memory.md` does not exist:
+
+1. Ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+2. If they give a path, read that file and check it looks like a memory-map file (a
+   `# Claude Memory Map` header or `## N.` sections). If it does, write its content
+   unchanged to `~/.memory-map/memory.md`, then read both files and confirm they match
+   line for line. Leave the original file where it is.
+3. Otherwise, create `~/.memory-map/memory.md` with the header from "File format" below.
+
+Skip the backup step below right after a first run: there is nothing to back up yet.
 
 ---
 
 ## Reading memory
 
-```bash
-cat ~/.claude/memory.md 2>/dev/null || echo "(empty — no memory file yet)"
-```
-
-Parse the file as numbered sections. Each entry is a `## N. LABEL` block.
-Note existing entry numbers before writing.
+Read `~/.memory-map/memory.md`. Parse it as numbered sections: each entry is a
+`## N. LABEL` block. Note the existing entry numbers before writing.
 
 ---
 
@@ -42,65 +55,24 @@ Rules:
 
 ## Writing memory
 
-**Read first, always:**
-```bash
-cat ~/.claude/memory.md
-```
-
-**Back up before any change:**
-```bash
-[ -f ~/.claude/memory.md ] && cp ~/.claude/memory.md ~/.claude/memory.md.backup-$(date +%Y%m%d-%H%M%S)
-```
-
-**Edit only the sections that change.** Use your file-edit tool to replace a single
-`## N. LABEL` section in place, so entries you are not changing are never retyped.
-
-**Create the file only when it does not exist yet:**
-```bash
-cat > ~/.claude/memory.md << 'EOF'
-# Claude Memory Map
-Last updated: [date]
-
-## 1. CURRENT STATE SNAPSHOT ([date])
-[content]
-
-## 2. [LABEL]
-[content]
-
-[... all entries ...]
-EOF
-```
-
-**Or append a new entry:**
-```bash
-cat >> ~/.claude/memory.md << 'EOF'
-
-## N. NEW LABEL
-[content]
-EOF
-```
+1. **Read first, always.**
+2. **Back up before any change.** Copy the current file to
+   `~/.memory-map/backups/memory-YYYYMMDD-N.md`: today's date, and N the lowest number
+   not already used for today (1, 2, 3...). Never overwrite an existing backup. Read
+   the backup and confirm it matches the original line for line.
+3. **Edit only the sections that change.** Replace a single `## N. LABEL` section in
+   place, so entries you are not changing are never retyped.
+4. **New entry:** add it at the end as the next `## N. LABEL` section.
+5. **Verify:** read the file again and confirm your changes are there.
 
 ---
 
 ## Constraints
 
-- No hard character limit per entry, but keep each under 300 chars for scannability
-- No hard entry limit, but keep total file under 200 lines
+- Keep each entry body under 300 characters
+- Keep the whole file under 200 lines
 - `CURRENT STATE SNAPSHOT` is always entry #1, always replaced
-- After writing, always verify with `cat ~/.claude/memory.md`
-
----
-
-## CLAUDE.md integration (optional)
-
-If the project has a `CLAUDE.md` without this pointer, ask the user once whether to add it. Add it at the top only after a yes; never edit `CLAUDE.md` without asking:
-
-```markdown
-## Persistent Memory
-See ~/.claude/memory.md for cross-session project state and snapshots.
-```
-
-This ensures Claude Code loads the pointer even if it does not auto-read memory.md.
+- Never edit any file outside `~/.memory-map/` and the project's `STATUS.md` and `.gitignore`
 
 ---
 

@@ -30,12 +30,12 @@ What should have happened instead.
 - [ ] Other: ___
 
 OS: macOS / Linux / Windows
-Plugin version: v0.2.1
+Plugin version: v0.2.2
 
 ## Memory file contents (if relevant)
 
 ```
-[paste relevant entries from ~/.claude/memory.md if applicable]
+[paste relevant entries from ~/.memory-map/memory.md if applicable]
 ```
 
 ## Anything else?

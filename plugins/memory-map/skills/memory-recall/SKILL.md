@@ -18,15 +18,15 @@ description: >
 Load and intelligently summarise stored memory so a session can pick up exactly where the
 last one ended.
 
-Works in **claude.ai** (reads via `memory_user_edits` view) and **Claude Code**
-(reads `~/.claude/memory.md`). Detected automatically.
+Works in the **Claude apps** (reads via `memory_user_edits` view) and **Claude Code**
+(reads `~/.memory-map/memory.md`). Detected automatically.
 
 ---
 
 ## Scope
 
-**Check first (Claude Code).** Before anything else, run `test -f STATUS.md` in the cwd. If it
-exists and the request was an open "where did I/we leave off", "catch me up", or "what was I
+**Check first (Claude Code).** Before anything else, check whether the current folder has a
+`STATUS.md`. If it does and the request was an open "where did I/we leave off", "catch me up", or "what was I
 doing", switch to the memory-map skill in READ mode and stop here.
 
 - No project named and no `STATUS.md` in the cwd → this skill: the cross-project briefing.
@@ -40,7 +40,7 @@ doing", switch to the memory-map skill in READ mode and stop here.
 
 | Signal | Environment | Load |
 |--------|-------------|------|
-| `memory_user_edits` tool is available | claude.ai | `references/claude-ai.md` |
+| `memory_user_edits` tool is available | Claude apps | `references/claude-ai.md` |
 | Not available / running in terminal | Claude Code | `references/claude-code.md` |
 
 Read the relevant reference file before proceeding.
@@ -66,7 +66,7 @@ Memory entries fall into priority tiers:
 - Recent event details, dates, links
 
 **Tier 3 — Surface only if directly relevant to the immediate query:**
-- Historical context, completed work, design tokens
+- Historical context, completed work, design system details
 - Personal/operating preferences (PWP, communication style)
 
 ### Step 3 — Present the recall

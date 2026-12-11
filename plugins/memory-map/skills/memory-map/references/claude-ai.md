@@ -1,4 +1,4 @@
-# Memory Map — claude.ai Storage Guide
+# Memory Map: Claude Apps Storage Guide
 
 Storage mechanism: `memory_user_edits` tool (persistent across all conversations)
 
@@ -48,7 +48,7 @@ memory_user_edits(command="remove", line_number=N)
 
 ```
 P2P HYDERABAD EVENT — T-Hub 6F, Hitech City, Hyderabad. May 8+9 2025. 9:30 AM.
-100+ reg, 60 seats. maps.app.goo.gl/xxx. forms.gle/xxx. hello@affordancedesign.in.
+100+ reg, 60 seats. Venue map + RSVP form links in event doc.
 ```
 
 ```

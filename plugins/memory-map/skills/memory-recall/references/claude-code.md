@@ -1,18 +1,18 @@
-# Memory Recall — Claude Code Storage Guide
+# Memory Recall: Claude Code Storage Guide
 
-Storage mechanism: `~/.claude/memory.md`
+Storage: `~/.memory-map/memory.md`
 
 ---
 
 ## Reading memory
 
-```bash
-cat ~/.claude/memory.md 2>/dev/null
-```
+Read `~/.memory-map/memory.md` with your file tools.
 
-If the file does not exist, memory is empty. Respond:
+If the file does not exist, ask the user once: "Did you use memory-map before version 0.2.2? If so, tell me where your older memory file is."
+If they give a path, run memory-map's first-run step to bring it over, then continue.
+Otherwise memory is empty. Respond:
 
-> No stored memory yet. I'll start tracking once we build something worth remembering — say "save this" or use memory-map at the close of a productive session.
+> No stored memory yet. I will start tracking once we build something worth remembering. Say "save this" or use memory-map at the close of a productive session.
 
 ---
 
@@ -34,7 +34,7 @@ Last updated: [date]
 Parse each `## N. CATEGORY LABEL` heading and its body. Sort by priority:
 
 **Tier 1 (always surface):**
-- `## 1. CURRENT STATE SNAPSHOT (...)` — should always be entry #1
+- `## 1. CURRENT STATE SNAPSHOT (...)`, which should always be entry #1
 - Entries containing "pending", "next", "upcoming", "imminent"
 
 **Tier 2 (surface on context request):**
@@ -42,15 +42,8 @@ Parse each `## N. CATEGORY LABEL` heading and its body. Sort by priority:
 
 **Tier 3 (surface only if directly relevant):**
 - Personal operating preferences
-- Design system tokens
+- Design system details
 - Historical context, completed work
-
----
-
-## CLAUDE.md cross-reference
-
-If the project also has a `CLAUDE.md` file, check for a `## Persistent Memory` section.
-If found, it points to `~/.claude/memory.md` — confirm both are aligned.
 
 ---
 
