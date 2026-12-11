@@ -51,7 +51,7 @@ Read the relevant reference file before proceeding.
 
 ### Step 1 — Read the full memory store
 
-Use the environment-appropriate read command (see references) to fetch all stored entries.
+Use the environment-appropriate read command (see references) to read all stored entries.
 
 ### Step 2 — Sort entries by relevance to the current request
 
@@ -63,7 +63,7 @@ Memory entries fall into priority tiers:
 
 **Tier 2 — Surface if the user asked for context:**
 - Project deliverables, decisions, frameworks
-- Recent event details, dates, links
+- Recent event details, dates, locations
 
 **Tier 3 — Surface only if directly relevant to the immediate query:**
 - Historical context, completed work, design system details

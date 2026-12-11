@@ -3,7 +3,7 @@
 **A complete memory loop for Claude. Snapshot, recall, and prune project context across sessions.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-0.2.2-orange.svg)](https://github.com/shandar/memory-map/releases)
+[![Version](https://img.shields.io/badge/version-0.2.3-orange.svg)](https://github.com/shandar/memory-map/releases)
 [![Compatible](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20claude.ai-blue.svg)](#install)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-purple.svg)](https://docs.claude.com)
 

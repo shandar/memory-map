@@ -34,7 +34,7 @@ Works in the **Claude apps** (uses `memory_user_edits`) and **Claude Code** (wri
 
 ### Step 1 — Read all memory
 
-Fetch every entry with the environment-appropriate read command.
+Read every entry with the environment-appropriate read command.
 
 ### Step 2 — Audit for cleanup candidates
 
@@ -51,7 +51,7 @@ Categorise each entry into:
 - Duplicate category labels
 
 **Outdated** — factually wrong now:
-- Old contact details, links that no longer work
+- Old contact details, pointers that no longer work
 - Specs that have been revised
 - Cohort numbers that have changed
 
@@ -68,7 +68,7 @@ MEMORY PRUNE — proposed changes
 
 REMOVE (stale)
 → Entry 12: "P2P landing page draft v1" (superseded by v2 in entry 13)
-→ Entry 18: "TIU registration link" (event closed)
+→ Entry 18: "TIU registration form" (event closed)
 
 REMOVE (redundant)
 → Entry 7: "Workshop tools" (covered by entry 14 — frameworks)

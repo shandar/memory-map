@@ -17,7 +17,7 @@ SKILLS=(memory-map memory-recall memory-prune)
 
 echo "──────────────────────────────────────────"
 echo "  memory-map installer"
-echo "  v0.2.2 · MIT · Affordance Design Studio"
+echo "  v0.2.3 · MIT · Affordance Design Studio"
 echo "──────────────────────────────────────────"
 echo ""
 

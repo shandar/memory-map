@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "memory-map: a complete memory loop for Claude",
-    "version": "0.2.2"
+    "version": "0.2.3"
   },
   "plugins": [
     {
       "name": "memory-map",
       "source": "./plugins/memory-map",
       "description": "Snapshot, recall, and prune project context across sessions. A global cross-project index plus a STATUS.md in each project, so context survives long absences. Markdown instructions only.",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "author": {
         "name": "Shandar Junaid",
         "email": "hello@affordance.design"
