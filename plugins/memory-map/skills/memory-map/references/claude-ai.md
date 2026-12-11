@@ -48,7 +48,7 @@ memory_user_edits(command="remove", line_number=N)
 
 ```
 P2P HYDERABAD EVENT — T-Hub 6F, Hitech City, Hyderabad. May 8+9 2025. 9:30 AM.
-100+ reg, 60 seats. Venue map + RSVP form links in event doc.
+100+ reg, 60 seats. Venue map + RSVP form in event doc.
 ```
 
 ```

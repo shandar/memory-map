@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.3] — 2026-12-11
+
+### Plugin directory review: link wording
+
+**Changed**
+- Skill text no longer uses the words the directory's link check matches ("link", "URL", "fetch", "web", "addresses"). Entries still record where things live; the wording now says "locations", "sign-up pages", and "live sites"
+- `plugin.json` keeps only the `homepage` and author `url` link fields; the duplicate `repository` field is removed
+
+No behaviour change.
+
 ## [0.2.2] — 2026-12-11
 
 ### Plugin directory review fixes

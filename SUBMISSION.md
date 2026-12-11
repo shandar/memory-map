@@ -67,7 +67,7 @@ hello@affordance.design
 https://affordance.design
 ```
 
-### Repository / homepage
+### Homepage
 ```
 https://github.com/shandar/memory-map
 ```
@@ -79,7 +79,7 @@ MIT
 
 ### Version
 ```
-0.2.2
+0.2.3
 ```
 
 ### Install

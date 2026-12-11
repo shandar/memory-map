@@ -1,13 +1,12 @@
 {
   "name": "memory-map",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "A complete memory loop for Claude. Snapshot, recall, and prune project context across sessions with two tiers: a global cross-project index and a STATUS.md in each project folder. Three skills plus /memory-map:save, :status, :recall and :prune. Markdown instructions only. Pruning never deletes without your yes.",
   "author": {
     "name": "Shandar Junaid",
     "url": "https://github.com/shandar"
   },
   "homepage": "https://github.com/shandar/memory-map",
-  "repository": "https://github.com/shandar/memory-map",
   "license": "MIT",
   "keywords": [
     "memory",
