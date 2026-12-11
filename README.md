@@ -3,7 +3,7 @@
 **A complete memory loop for Claude. Snapshot, recall, and prune project context across sessions.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-0.2.1-orange.svg)](https://github.com/shandar/memory-map/releases)
+[![Version](https://img.shields.io/badge/version-0.2.2-orange.svg)](https://github.com/shandar/memory-map/releases)
 [![Compatible](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20claude.ai-blue.svg)](#install)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-purple.svg)](https://docs.claude.com)
 
@@ -40,7 +40,7 @@ Same protocol, two storage backends, detected automatically:
 | Environment | Storage |
 |-------------|---------|
 | **claude.ai** | Persistent memory API (`memory_user_edits`) |
-| **Claude Code** | Local file at `~/.claude/memory.md` |
+| **Claude Code** | Local file at `~/.memory-map/memory.md` |
 
 Compatible with the open SKILL.md format, also works in Cursor, Windsurf, Codex CLI, and any tool that supports Anthropic's Agent Skills spec.
 
@@ -50,7 +50,7 @@ Compatible with the open SKILL.md format, also works in Cursor, Windsurf, Codex 
 
 ### Claude Code plugin (recommended)
 
-**Upgrading from `install.sh` or a manual copy?** Before installing, remove the old skill folders so the skills do not load twice: `~/.claude/skills/memory-map`, `~/.claude/skills/memory-recall`, `~/.claude/skills/memory-prune`, and any `~/.claude/skills/memory-*.backup-*` folders the installer left behind. Your `~/.claude/memory.md` stays as it is. If you also uploaded the skills on claude.ai and they show up in Claude Code, turn those off in claude.ai Settings → Skills.
+**Upgrading from `install.sh` or a manual copy?** Before installing, remove the old skill folders so the skills do not load twice: `~/.claude/skills/memory-map`, `~/.claude/skills/memory-recall`, `~/.claude/skills/memory-prune`, and any `~/.claude/skills/memory-*.backup-*` folders the installer left behind. Your memory file is not touched (see "Upgrading from 0.2.1 or earlier" below if it is still at `~/.claude/memory.md`). If you also uploaded the skills on claude.ai and they show up in Claude Code, turn those off in claude.ai Settings → Skills.
 
 ```
 /plugin install memory-map --marketplace shandar/memory-map
@@ -72,6 +72,16 @@ That gives you the three skills plus four commands:
 | `/memory-map:recall [topic]` | Cross-project briefing from memory |
 | `/memory-map:prune` | Propose a cleanup; nothing changes without your yes |
 
+### Upgrading from 0.2.1 or earlier
+
+Since 0.2.2 the global memory file lives at `~/.memory-map/memory.md`, outside Claude Code's own configuration folder. Earlier versions used `~/.claude/memory.md`. Either let memory-map bring it over (on the first save it asks whether you have an older memory file; give it `~/.claude/memory.md`), or copy it yourself:
+
+```bash
+mkdir -p ~/.memory-map && cp ~/.claude/memory.md ~/.memory-map/memory.md
+```
+
+The old file is left where it is; delete it once you are happy.
+
 ### Without the plugin system
 
 #### Claude Code (manual)
@@ -84,7 +94,7 @@ cp -r plugins/memory-map/skills/* ~/.claude/skills/
 
 Restart Claude Code. The skills load automatically.
 
-Prefer a script? After cloning, read `install.sh` and run it from the clone with `bash install.sh`. It installs from that clone, so what you read is what you get: it copies the three skills to `~/.claude/skills/`, initialises `~/.claude/memory.md`, and backs up any pre-existing skill folders.
+Prefer a script? After cloning, read `install.sh` and run it from the clone with `bash install.sh`. It installs from that clone, so what you read is what you get: it copies the three skills to `~/.claude/skills/`, sets up `~/.memory-map/memory.md` (copying an existing `~/.claude/memory.md` if there is one), and backs up any pre-existing skill folders.
 
 ### claude.ai
 
@@ -173,7 +183,7 @@ All three also fire **proactively** when conditions are right — at the close o
 
 ## How memory is stored
 
-### Claude Code: `~/.claude/memory.md`
+### Claude Code: `~/.memory-map/memory.md`
 
 Plain markdown, readable, editable, version-controllable:
 
@@ -241,7 +251,7 @@ memory-map/
         │   ├── SKILL.md
         │   └── references/
         │       ├── claude-ai.md       ← memory_user_edits API
-        │       └── claude-code.md     ← ~/.claude/memory.md file
+        │       └── claude-code.md     ← ~/.memory-map/memory.md file
         ├── memory-recall/
         │   ├── SKILL.md
         │   └── references/

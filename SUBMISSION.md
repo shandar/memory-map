@@ -37,7 +37,7 @@ A complete memory loop for Claude. Snapshot, recall, and prune project context a
 Every new Claude session starts blank. You re-explain the project, re-state the decisions, re-list what is pending. Memory Map removes that tax.
 
 It keeps memory in two tiers:
-- A global cross-project index (~/.claude/memory.md in Claude Code) that answers "what am I working on across everything?"
+- A global cross-project index (~/.memory-map/memory.md in Claude Code) that answers "what am I working on across everything?"
 - A STATUS.md in each project root that answers "where exactly did I leave off in this one?" (TL;DR, Last session, Next up, Open threads, Key locations)
 
 Three skills, one loop:
@@ -79,7 +79,7 @@ MIT
 
 ### Version
 ```
-0.2.1
+0.2.2
 ```
 
 ### Install
@@ -94,11 +94,11 @@ Context survives long absences. Come back to a project after three weeks, run /m
 
 ### Security and permissions
 ```
-Memory Map is markdown only: three skills and four user-invoked commands, with no hooks, scripts, MCP servers, or network access. In Claude Code it reads and writes only:
-- ~/.claude/memory.md (the global index) and dated backups of it (~/.claude/memory.md.backup-YYYYMMDD), made before every change
+Memory Map is markdown only: three skills and four user-invoked commands, with no scripts, servers, or network access. In Claude Code it reads and writes only:
+- Files in ~/.memory-map/: the global index (memory.md) and a timestamped backup in ~/.memory-map/backups/ before every change
 - STATUS.md and .gitignore in the project root. It asks for the project root if the current folder is not a project, and never writes STATUS.md or .gitignore into the home folder itself
-- Optionally, a two-line "Persistent Memory" pointer at the top of the project's CLAUDE.md
-On claude.ai it uses the built-in memory tool and produces STATUS.md as an artifact for you to save.
+- On first run only, and only if the user names it: an older memory file to copy from, which is read and left unchanged
+It never writes to Claude Code's own configuration folder. In the Claude apps it uses the built-in memory tool and produces STATUS.md as an artifact for you to save.
 
-Saving replaces entries it supersedes, so the index stays current instead of piling up. Pruning, which removes or merges entries, always proposes first and changes nothing without your yes. The skills never store passwords, API keys, or payment details, only where such things live.
+Saving replaces entries it supersedes, so the index stays current instead of piling up. Pruning, which removes or merges entries, always proposes first and changes nothing without your yes. The skills never store anything that unlocks an account, a service, or a payment, only where such things live.
 ```
